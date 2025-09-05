@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Entrada e Alerta</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Helvetica Neue', Arial, 'Noto Sans', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; margin: 0; padding: 2rem; display: grid; place-items: center; min-height: 100vh; background: #f7f7f7; }
+    .card { background: white; padding: 2rem; border-radius: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.08); width: 100%; max-width: 480px; }
+    h1 { margin-top: 0; font-size: 1.25rem; }
+    label { display: block; margin-bottom: .5rem; }
+    input[type="text"] { width: 100%; padding: .75rem 1rem; border: 1px solid #ddd; border-radius: 12px; font-size: 1rem; }
+    button { margin-top: 1rem; padding: .75rem 1.25rem; border: none; border-radius: 12px; background: #2563eb; color: white; font-size: 1rem; cursor: pointer; }
+    button:disabled { opacity: .6; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Digite um texto e clique no botão</h1>
+
+    <label for="campoTexto">Texto:</label>
+    <input id="campoTexto" type="text" placeholder="Escreva algo aqui..." />
+
+    <button id="btnAlert">Mostrar alert</button>
+  </main>
+
+  <script>
+    (function () {
+      const input = document.getElementById('campoTexto');
+      const btn = document.getElementById('btnAlert');
+
+      btn.addEventListener('click', function () {
+        const valor = input.value.trim();
+        if (!valor) {
+          alert('Por favor, digite algum texto.');
+          input.focus();
+          return;
+        }
+        alert(valor);
+      });
+
+      // Permite Enter para acionar o botão
+      input.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          btn.click();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
